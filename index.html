@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt_br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="fundo fundo-esquerda"></div>
+    <div class="fundo fundo-direita"></div>
+
+    <input type="checkbox" id="popup-fechado" class="popup-controle">
+
+    <div class="popup">
+        <div class="popup-caixa">
+            <label for="popup-fechado" class="popup-fechar" title="fechar">&times;</label>
+            <h2>Conheça o portal</h2>
+            <p>Assista ao vídeo antes de fazer o login.</p>
+            <iframe src="https://www.youtube.com/embed/pbnaDhTSepA?autoplay=1&mute=1&rel=0"
+                title="Vídeo de apresentação" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" 
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen muted>
+            </iframe>
+
+        </div>
+    </div>
+
+    <main class="login">
+        <div class="iframe">
+
+            <h1>Bem-vindo ao</h1>
+            <img class="logo" src="./imgs/logo-portal-senai-1.png" alt="logo do portal educacional senai">
+            <h2>Faça seu login e conheça as novidades</h2>
+
+            <form action="">
+                <input type="text" placeholder="___.___.___-__">
+                <input type="password" placeholder="&bull; &bull; &bull; &bull; &bull; &bull; &bull; &bull; &bull;">
+                <button type="submit">Entrar</button>
+            </form>
+
+
+            <p class="links">Não tenho acesso. <a href="#">O que fazer?</a></p>
+            <bold></bold><a href="#">Esqueci minha senha</a>
+    </main>
+</body>
+
+</html>
