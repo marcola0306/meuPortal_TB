@@ -1,103 +1,84 @@
+/* 1. Reset Básico */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    border: solid 0px;
-
+    /* border: palevioletred solid 1px; */
 }
 
+/* 2. Base da página */
 body {
-    font-family: 'Arial Marrow', Arial, sans-serif;
+    font-family: 'Arial Narrow', Arial, sans-serif;
     color: #333;
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    background-color: rgba(255, 255, 255, 0.9);
-
+    background-color: #fff;
 }
 
+/* Imagens de fundo: ESQ e DIR */
 .fundo {
     position: fixed;
-    top: 0;
     width: 50%;
-    height: 100%;
+    height: 100vh;
     z-index: -1;
-    background-position: center;
     background-repeat: no-repeat;
+    background-position: center;
     background-size: cover;
-    background-color: rgba(255, 255, 255, 0.9);
 }
 
 .fundo-esquerda {
     left: 0;
-    background-image: url(./imgs/criancas.png);
+    background-image: url("./imgs/criancas.png");
+
 }
 
 .fundo-direita {
     right: 0;
-    background-image: url(./imgs/menina.png);
+    background-image: url("./imgs/menina.png");
 }
 
-.login {
+/* Painel central com transparência */
+.Login {
     width: 500px;
-    max-width: 100%;
-    min-height: 100vh;
+    text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-content: center;
-    align-items: center;
-    text-align: center;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.80);
 }
 
-.login h1 {
+.Login h1 {
     font-size: 17.5px;
     font-weight: normal;
-    text-transform: uppercase;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+
 }
 
-.logo {
+.Logo {
     display: block;
     width: 320px;
     max-width: 100%;
     margin: 4px auto 36px;
 
-
 }
 
-.login h2 {
-    font-size: 14px;
+.Login h2 {
+    font-size: 17.6px;
     font-weight: normal;
-    text-transform: uppercase;
-
+    /* Alteração na largura */
     width: 320px;
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 40px;
-
-
 }
 
-p {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-a {
-    margin-left: auto;
-    margin-right: auto;
-    color: #D73D2B;
-    font-style: bold;
-}
+/* S. Formulário */
 
 input[type="text"],
 input[type="password"] {
     display: block;
+
+    /* Alteração: mesma largura da logo */
     width: 320px;
     margin-left: auto;
     margin-right: auto;
@@ -105,136 +86,138 @@ input[type="password"] {
     margin-bottom: 40px;
     font-size: 16px;
     color: #333;
-    background-color: rgba(255, 255, 255, 0.9);
-    border: solid #c8c8c8;
+    /* #333333 */
+    background-color: rgb(255, 255, 255);
+    border: 3px solid #c8c8c8;
 }
 
 input[type="text"]:focus,
 input[type="password"]:focus {
-    outline-color: #4aa3e8;
-}
-
-button [type="submit"] {
-    align-self: center;
+    outline: none;
+    border-color: #4aa3e8;
 }
 
 button {
     padding: 12px 22px;
     margin-bottom: 20px;
+    /* margin: 0px 0px 20px 0px; */
     font-size: 14px;
     font-weight: bold;
     font-style: italic;
-    background-color: #D73D2B;
-    color: #fff;
+    background-color: #d73220;
+    color: #ffffff;
     border: none;
     cursor: pointer;
     text-transform: uppercase;
-    align-self: auto;
 }
 
 button:hover {
-    background-color: #636262;
-}
-
-form {
-    margin-bottom: 20px;
+    background-color: gray;
 }
 
 .links {
-    font-size: 15px;
-    margin-bottom: 20px;
+    font-size: 16px;
+    padding: 10px
 }
 
-.popup {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+.links a {
+    color: red;
+}
 
-    display: flex;
+a {
+    color: red;
+}
+
+.video {
+    margin: 10px;
+}
+
+/* 7. pop up com video */
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
     justify-content: center;
     align-items: center;
-
-    background-color: rgba(0, 0, 0, 0.75);
     z-index: 10;
 }
 
-.popup-caixa {
-    position: relative;
-    width: 90%;
-    max-width: 640px;
-    padding: 24px;
-    text-align: center;
-
-
-    background-color: #fff;
-    border-radius: 8px;
+/* mostra o popup quando a URL termina com #popup */
+.popup:target {
+    display: flex;
 }
 
-.popup-caixa h2 {
+.popup-conteudo {
+    position: relative;
+    text-align: center;
+    padding: 24px;
+    width: 90%;
+    max-width: 640px;
+    aspect-ratio: 16 / 9;
+    background-color: #fff;
+    border-radius: 15px;
+}
+
+.popup-conteudo iframe {
+    border-radius: 15px;
+}
+
+.popup-conteudo h2{
     margin-bottom: 8px;
     font-size: 22px;
 }
 
-.popup-caixa p {
+.popup-conteudo p{
     margin-bottom: 16px;
 }
 
-.popup-caixa iframe {
+.popup-conteudo iframe {
     width: 100%;
-    border: none;
-    /* aspect-ratio: 1/1; */
-    height: 335px;
+    /* height: 100%;
+    border: 50; */
 }
 
-
-.popup-fechar {
+.fechar {
     position: absolute;
-    top: 6px;
-    right: 12px;
-    font-size: 30px;
-    cursor: pointer;
+    top: 0px;
+    right: 10px;
+    color: black;
+    font-size: 35px;
+    text-decoration: none;
 }
 
-.popup-controle:checked~.popup {
-    display: none;
+/* área clicável do fundo para fechar */
+.fundo-fechar {
+    position: absolute;
+    inset: 0;
 }
 
-#popup-fechado {
-    display: none;
-}
-
-@media (max-width: 760px) {
+@media (max-width: 760px){
     .fundo{
         display: none;
     }
-
-    .login{
+    .Login{
         width: 100%;
         min-height: 100vh;
         padding: 24px 16px;
         background-color: #fff;
     }
 }
-
-@media (max-width: 360px) {
-    .login{
-        padding: 24px 32px;
+@media (max-width: 360px){
+    /* border: solid 1px palevioletred; */
+    
+    .Login{
+        padding: 24px 30px;
     }
-
-    .login h2{
+    .Login h2{
         width: 100%;
         font-size: 14.3px;
         margin-bottom: 24px;
     }
-
     input[type="text"],
-    input[type="password"] {
+    input[type="password"]{
         width: 100%;
-        margin-bottom: 20px;
-        border-radius: 1px;
+        margin-bottom: 24px;
     }
 }
-
-
